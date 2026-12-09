@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "com.icure.bridge"
-version = "0.0.8"
+version = "0.0.9"
 
 private fun Project.getLocalProperties() =
 	Properties().apply {

@@ -72,6 +72,13 @@ class DocumentLogic(sdkInitializer: CardinalSdkInitializer) : SdkAware(sdkInitia
 	suspend fun getRawSecondaryAttachment(sessionId: String, documentId: String, key: String): ByteArray =
 		sdk(sessionId).document.getRawSecondaryAttachment(documentId, key)
 
+	/**
+	 * Decrypts a raw attachment (main or secondary) of [document] that the caller already retrieved.
+	 * Returns null if the current data owner has no key of the document that can decrypt the attachment.
+	 */
+	suspend fun tryDecryptAttachment(sessionId: String, document: Document, encryptedAttachment: ByteArray): ByteArray? =
+		sdk(sessionId).document.tryDecryptAttachment(document, encryptedAttachment)
+
 /*
 	suspend fun setRawSecondaryAttachment(sessionId: String, documentId: String, key: String, rev: String, utis: List<String>?, attachment: ByteArray, encrypted: Boolean): EncryptedDocument =
 		sdk(sessionId).document.setRawSecondaryAttachment(documentId, key, rev, utis, attachment, encrypted)
